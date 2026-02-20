@@ -1,0 +1,116 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="mb-6">
+    <%= link_to "← Назад к аудитам", audits_path, class: "text-blue-600 hover:text-blue-800" %>
+  </div>
+
+  <div class="bg-white rounded-lg shadow p-6 mb-6">
+    <div class="flex justify-between items-start mb-4">
+      <div>
+        <h1 class="text-2xl font-bold"><%= @audit.location.name %></h1>
+        <p class="text-gray-500">
+          Аудит от <%= @audit.created_at.strftime("%d.%m.%Y %H:%M") %>
+        </p>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-bold 
+          <%= @audit.score >= 80 ? 'text-green-600' : @audit.score >= 50 ? 'text-yellow-600' : 'text-red-600' %>">
+          <%= @audit.score %>
+        </div>
+        <div class="text-sm text-gray-500">из 100</div>
+      </div>
+    </div>
+
+    <!-- Checks -->
+    <div class="grid grid-cols-3 gap-4 mb-6">
+      <% @audit.checks.each do |key, value| %>
+        <div class="bg-gray-50 p-3 rounded">
+          <div class="text-sm text-gray-600"><%= key.to_s.humanize %></div>
+          <div class="font-semibold 
+            <%= value == true || (value.is_a?(Numeric) && value > 0) ? 'text-green-600' : 'text-red-600' %>">
+            <%= value == true ? '✓ Да' : value == false ? '✗ Нет' : value %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Expert Tips Used -->
+  <% if @expert_tips_used.present? %>
+    <div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg shadow p-6 mb-6 border border-amber-200">
+      <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+        <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+        </svg>
+        Использованы Expert Tips
+      </h2>
+      <div class="space-y-3">
+        <% @expert_tips_used.each_with_index do |tip, i| %>
+          <div class="bg-white rounded-lg p-4 border border-amber-100">
+            <div class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-sm font-bold"><%= i + 1 %></span>
+              <div>
+                <p class="text-gray-700"><%= tip.content.truncate(200) %></p>
+                <% if tip.source.present? %>
+                  <p class="text-xs text-gray-400 mt-1">Источник: <%= tip.source %></p>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- AI Recommendations -->
+  <% if @recommendations.present? %>
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-bold mb-4">Рекомендации ИИ</h2>
+      
+      <% if @recommendations["issues"].present? %>
+        <div class="mb-6">
+          <h3 class="font-semibold text-red-600 mb-2">Что исправить:</h3>
+          <div class="space-y-3">
+            <% @recommendations["issues"].each do |issue| %>
+              <div class="border-l-4 
+                <%= issue['priority'] == 'high' ? 'border-red-500' : issue['priority'] == 'medium' ? 'border-yellow-500' : 'border-blue-500' %> 
+                pl-4 py-2">
+                <div class="font-medium"><%= issue["what"] %></div>
+                <div class="text-sm text-gray-600"><%= issue["why"] %></div>
+                <span class="text-xs px-2 py-1 rounded 
+                  <%= issue['priority'] == 'high' ? 'bg-red-100 text-red-800' : issue['priority'] == 'medium' ? 'bg-yellow-100 text-yellow-800' : 'bg-blue-100 text-blue-800' %>">
+                  <%= issue["priority"] %>
+                </span>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if @recommendations["quick_wins"].present? %>
+        <div class="mb-6">
+          <h3 class="font-semibold text-green-600 mb-2">Быстрые победы:</h3>
+          <ul class="list-disc list-inside space-y-1">
+            <% @recommendations["quick_wins"].each do |win| %>
+              <li><%= win %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <% if @recommendations["strengths"].present? %>
+        <div>
+          <h3 class="font-semibold text-blue-600 mb-2">Сильные стороны:</h3>
+          <ul class="list-disc list-inside space-y-1">
+            <% @recommendations["strengths"].each do |strength| %>
+              <li><%= strength %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="bg-yellow-50 p-4 rounded-lg">
+      <p class="text-yellow-800">AI-анализ в процессе...</p>
+    </div>
+  <% end %>
+</div>

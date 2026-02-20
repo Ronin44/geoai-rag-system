@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "quest_mode": {
+    "enabled": true,
+    "auto_start": false,
+    "track_progress": true,
+    "steps_visibility": "expanded"
+  },
+  "agents": {
+    "default": "general",
+    "available": ["general", "code", "debug"]
+  },
+  "skills": {
+    "auto_load": true,
+    "paths": ["./skills"]
+  }
+}

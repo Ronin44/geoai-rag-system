@@ -1,0 +1,165 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <div class="bg-white shadow-sm border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900">Отзывы клиентов</h1>
+          <p class="mt-1 text-sm text-gray-500">
+            <%= @location.name %> — управление репутацией
+          </p>
+        </div>
+        <%= link_to '← Назад', root_path, class: "text-blue-600 hover:text-blue-800 font-medium" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+        <div class="flex items-center">
+          <div class="p-3 rounded-lg bg-blue-100 text-blue-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-500">Всего отзывов</p>
+            <p class="text-2xl font-bold text-gray-900"><%= @total_count %></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+        <div class="flex items-center">
+          <div class="p-3 rounded-lg bg-yellow-100 text-yellow-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-500">Средний рейтинг</p>
+            <p class="text-2xl font-bold text-gray-900"><%= @avg_rating %>/5</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+        <div class="flex items-center">
+          <div class="p-3 rounded-lg bg-red-100 text-red-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-500">Негативных</p>
+            <p class="text-2xl font-bold text-red-600"><%= @negative_count %></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+        <div class="flex items-center">
+          <div class="p-3 rounded-lg bg-green-100 text-green-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-500">Положительных</p>
+            <p class="text-2xl font-bold text-green-600"><%= @positive_count %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-xl font-bold text-gray-900">Лента отзывов</h2>
+      <%= button_to seed_location_reviews_path(@location), 
+          class: "inline-flex items-center px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium rounded-lg transition-colors" do %>
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+        </svg>
+        Добавить тестовые отзывы
+      <% end %>
+    </div>
+
+    <!-- Reviews Grid -->
+    <div class="space-y-4">
+      <% @reviews.each do |review| %>
+        <div id="review_<%= review.id %>" class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+          <div class="p-6">
+            <div class="flex items-start justify-between">
+              <!-- Left: Review Info -->
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-2xl"><%= review.stars_html %></span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-medium
+                    <%= case review.sentiment
+                        when 'positive' then 'bg-green-100 text-green-800'
+                        when 'negative' then 'bg-red-100 text-red-800'
+                        else 'bg-gray-100 text-gray-800'
+                        end %>">
+                    <%= review.sentiment == 'positive' ? 'Положительный' : review.sentiment == 'negative' ? 'Негативный' : 'Нейтральный' %>
+                  </span>
+                  <span class="text-sm text-gray-400">• <%= review.platform || 'Яндекс' %></span>
+                </div>
+                
+                <p class="text-sm text-gray-500 mb-2">
+                  <span class="font-medium text-gray-700"><%= review.author_name %></span>
+                  • <%= review.published_at&.strftime('%d.%m.%Y') || review.created_at.strftime('%d.%m.%Y') %>
+                </p>
+                
+                <p class="text-gray-700 leading-relaxed"><%= review.content %></p>
+              </div>
+
+              <!-- Right: Actions -->
+              <div class="flex flex-col gap-2 ml-6">
+                <%= button_to generate_reply_location_review_path(@location, review),
+                    class: "inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-lg transition-colors",
+                    data: { turbo: true } do %>
+                  <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>
+                  </svg>
+                  Ответить
+                <% end %>
+
+                <% if review.negative? %>
+                  <%= button_to dispute_location_review_path(@location, review),
+                      class: "inline-flex items-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg transition-colors",
+                      data: { turbo: true } do %>
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                    Оспорить
+                  <% end %>
+                <% end %>
+              </div>
+            </div>
+
+            <!-- Result Container (Turbo Stream will replace this) -->
+            <div id="review_<%= review.id %>_result" class="mt-4">
+              <!-- AI results will appear here -->
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <% if @reviews.empty? %>
+      <div class="text-center py-12">
+        <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+        <h3 class="text-lg font-medium text-gray-900 mb-2">Отзывов пока нет</h3>
+        <p class="text-gray-500 mb-4">Добавьте тестовые отзывы для демонстрации функционала</p>
+        <%= button_to seed_location_reviews_path(@location), 
+            class: "inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg" do %>
+          Добавить тестовые отзывы
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

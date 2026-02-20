@@ -1,0 +1,31 @@
+<div class="container mx-auto px-4 py-8 max-w-2xl">
+  <h1 class="text-3xl font-bold mb-8">Запустить аудит карточки</h1>
+
+  <%= form_with url: audits_path, method: :post, class: "space-y-6" do |f| %>
+    <div>
+      <%= label_tag :location_id, "Выберите локацию для аудита", 
+          class: "block text-sm font-medium text-gray-700" %>
+      <%= select_tag :location_id, 
+          options_from_collection_for_select(@locations, :id, :name),
+          class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <div class="bg-blue-50 p-4 rounded-lg">
+      <h3 class="font-semibold text-blue-900 mb-2">Что будет проверено:</h3>
+      <ul class="list-disc list-inside text-blue-800 space-y-1">
+        <li>Наличие и качество описания</li>
+        <li>Количество фотографий</li>
+        <li>Наличие отзывов и рейтинга</li>
+        <li>Активность ответов на отзывы</li>
+        <li>Контактная информация</li>
+      </ul>
+    </div>
+
+    <div class="flex gap-4">
+      <%= f.submit "Запустить аудит", 
+          class: "bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700" %>
+      <%= link_to "Отмена", audits_path, 
+          class: "bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,25 @@
+{
+  "name": "geo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets",
+    "build:css": "npx @tailwindcss/cli -i ./app/assets/stylesheets/app.css -o ./app/assets/builds/app.css --minify"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@hotwired/stimulus": "^3.2.2",
+    "@hotwired/turbo-rails": "^8.0.23",
+    "@playwright/mcp": "^0.0.68",
+    "playwright": "^1.59.0-alpha-1771104257000"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.3",
+    "tailwindcss": "^4.2.0"
+  }
+}

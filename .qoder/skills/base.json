@@ -1,0 +1,19 @@
+{
+  "name": "base",
+  "version": "1.0",
+  "description": "Base skills for quest mode",
+  "commands": [
+    {
+      "name": "init_quest",
+      "description": "Initialize quest mode session"
+    },
+    {
+      "name": "track_step",
+      "description": "Track quest step progress"
+    },
+    {
+      "name": "complete_quest",
+      "description": "Complete quest and show summary"
+    }
+  ]
+}

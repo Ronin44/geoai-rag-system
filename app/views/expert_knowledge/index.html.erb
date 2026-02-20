@@ -1,0 +1,57 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold">База знаний эксперта</h1>
+    <%= link_to "Добавить знания", new_expert_knowledge_path, 
+        class: "bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700" %>
+  </div>
+
+  <!-- Categories -->
+  <div class="grid grid-cols-4 gap-4 mb-8">
+    <% @categories.each do |category| %>
+      <div class="bg-white p-4 rounded-lg shadow">
+        <h3 class="font-semibold text-gray-700"><%= category.humanize %></h3>
+        <p class="text-2xl font-bold text-blue-600">
+          <%= @category_counts[category] || 0 %>
+        </p>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Knowledge Chunks -->
+  <div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="w-full">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Категория</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Локация</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Содержание</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Источник</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Дата</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <% @chunks.each do |chunk| %>
+          <tr>
+            <td class="px-6 py-4">
+              <span class="px-2 py-1 text-xs rounded-full 
+                <%= case chunk.category
+                    when 'expert_tips' then 'bg-purple-100 text-purple-800'
+                    when 'geo_rules' then 'bg-blue-100 text-blue-800'
+                    when 'best_practices' then 'bg-green-100 text-green-800'
+                    else 'bg-gray-100 text-gray-800'
+                    end %>">
+                <%= chunk.category.humanize %>
+              </span>
+            </td>
+            <td class="px-6 py-4"><%= chunk.location.name %></td>
+            <td class="px-6 py-4"><%= truncate(chunk.content, length: 100) %></td>
+            <td class="px-6 py-4 text-sm text-gray-500"><%= chunk.source %></td>
+            <td class="px-6 py-4 text-sm text-gray-500">
+              <%= chunk.created_at.strftime("%d.%m.%Y") %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
